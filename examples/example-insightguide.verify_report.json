@@ -1,0 +1,89 @@
+{
+ "case_id": "example-insightguide",
+ "all_ok": true,
+ "summary": {
+  "ok": 12,
+  "failed": 0,
+  "skipped": 0
+ },
+ "fields": [
+  {
+   "field": "研究问题",
+   "anchors": [
+    {
+     "anchor": "p.1, §Abstract, para.1",
+     "status": "ok"
+    },
+    {
+     "anchor": "p.1, §1, para.2",
+     "status": "ok"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "field": "数据",
+   "anchors": [
+    {
+     "anchor": "p.4, §5.1, para.2",
+     "status": "ok"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "field": "方法条件",
+   "anchors": [
+    {
+     "anchor": "p.3, §3.3, para.1",
+     "status": "ok"
+    },
+    {
+     "anchor": "p.3, §3.3, para.1",
+     "status": "ok"
+    },
+    {
+     "anchor": "p.3, §4, para.2",
+     "status": "ok"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "field": "主要发现",
+   "anchors": [
+    {
+     "anchor": "p.4, §5.2, para.1",
+     "status": "ok"
+    },
+    {
+     "anchor": "p.4, §5.1, tab.1",
+     "status": "ok"
+    },
+    {
+     "anchor": "p.5, §5.2, para.2",
+     "status": "ok"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "field": "局限",
+   "anchors": [
+    {
+     "anchor": "p.5, §6.1, para.1",
+     "status": "ok"
+    },
+    {
+     "anchor": "p.5, §6.1, para.2",
+     "status": "ok"
+    },
+    {
+     "anchor": "p.4, §5, para.1",
+     "status": "ok"
+    }
+   ],
+   "status": "ok"
+  }
+ ]
+}

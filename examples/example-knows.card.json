@@ -1,0 +1,281 @@
+{
+  "_example_note": "本文件为最小调用示例的示意输出（示例），用于说明接口与流程，非正式测试案例结果。",
+  "case_id": "example-knows",
+  "paper_title": "Knows: Agent-Native Structured Research Representations",
+  "source_file": "Knows  Agent-Native Structured Research.pdf",
+  "sections": [
+    {
+      "id": "§Abstract",
+      "title": "Abstract",
+      "page": 1
+    },
+    {
+      "id": "§1",
+      "title": "INTRODUCTION",
+      "page": 1
+    },
+    {
+      "id": "§2",
+      "title": "BACKGROUND AND RELATED WORK",
+      "page": 2
+    },
+    {
+      "id": "§2.1",
+      "title": "Machine-Readable Scholarly Metadata",
+      "page": 2
+    },
+    {
+      "id": "§2.2",
+      "title": "LLM Agents and Paper Consumption",
+      "page": 2
+    },
+    {
+      "id": "§2.3",
+      "title": "Autonomous Research Agents",
+      "page": 2
+    },
+    {
+      "id": "§2.4",
+      "title": "Positioning",
+      "page": 3
+    },
+    {
+      "id": "§3",
+      "title": "THE KNOWS RECORD SPECIFICATION",
+      "page": 3
+    },
+    {
+      "id": "§4",
+      "title": "TOOLING AND WORKFLOW",
+      "page": 5
+    },
+    {
+      "id": "§5",
+      "title": "EXPERIMENTS",
+      "page": 5
+    },
+    {
+      "id": "§5.1",
+      "title": "Experimental Settings",
+      "page": 6
+    },
+    {
+      "id": "§5.2",
+      "title": "Results",
+      "page": 6
+    },
+    {
+      "id": "§5.3",
+      "title": "Discussion and Analysis",
+      "page": 10
+    },
+    {
+      "id": "§6",
+      "title": "CASE STUDIES AND APPLICATIONS",
+      "page": 10
+    },
+    {
+      "id": "§6.1",
+      "title": "Case 1: Large-Scale Literature Intelligence",
+      "page": 10
+    },
+    {
+      "id": "§6.2",
+      "title": "Case 2: Human-Agent Collaborative Knowledge Work",
+      "page": 10
+    },
+    {
+      "id": "§6.3",
+      "title": "Case 3: Agent-Native Research Ecosystems",
+      "page": 11
+    },
+    {
+      "id": "§7",
+      "title": "AGENT-NATIVE PUBLISHING: VISION AND TRAJECTORY",
+      "page": 11
+    },
+    {
+      "id": "§8",
+      "title": "CONCLUSION",
+      "page": 12
+    },
+    {
+      "id": "§References",
+      "title": "REFERENCES",
+      "page": 12
+    },
+    {
+      "id": "§AppendixA",
+      "title": "APPENDIX A: SCHEMA REFERENCE SUMMARY",
+      "page": 13
+    },
+    {
+      "id": "§AppendixB",
+      "title": "APPENDIX B: QUICKSTART WALKTHROUGH",
+      "page": 13
+    },
+    {
+      "id": "§AppendixC",
+      "title": "APPENDIX C: END-TO-END WORKED EXAMPLES",
+      "page": 14
+    },
+    {
+      "id": "§AppendixD",
+      "title": "APPENDIX D: THIS PAPER'S OWN KNOWSRECORD",
+      "page": 15
+    }
+  ],
+  "card": {
+    "研究问题": {
+      "value": "研究成果主要以面向人类读者的 PDF 等文档分发，而 LLM agent 要获取论断、方法、实验设置、结果等细粒度信息，只能从面向读者的长文档中反复重建，过程昂贵、重复且规模化时不稳定。论文提出 Knows：与原 PDF 共存的轻量 YAML 伴随规范（KnowsRecord），把作者断言的结构化论断、证据、出处与可验证关系绑定到研究 artifact 上，供 agent 直接消费，无需改动出版物本身。（对应论文 §Abstract、§1）",
+      "anchors": [
+        {
+          "anchor": "p.1, §Abstract, para.1",
+          "page": 1,
+          "section": "§Abstract",
+          "paragraph": 1,
+          "quote": "reader-oriented documents like PDFs. This creates a bottleneck"
+        },
+        {
+          "anchor": "p.1, §Abstract, para.1",
+          "page": 1,
+          "section": "§Abstract",
+          "paragraph": 1,
+          "quote": "is expensive, repetitive, and unstable at scale."
+        }
+      ]
+    },
+    "数据": {
+      "value": "自建 benchmark：140 道 L1 理解题，覆盖 14 个学科的 20 篇经典论文，长度从 579 词（Bloom 1956）到 19.8 万词（Terzaghi 1943），按长度分四组：SHORT（<2K 词，3 篇）、MEDIUM（2–8K，6 篇）、STANDARD（8–20K，7 篇）、LONG（>20K，4 篇）；每题有标准答案和 sidecar_answerable 标签。受测模型为六个 LLM agent，分三档：Weak（Qwen3.5-0.8B、Qwen3.5-2B）、Medium（MiMO-V2-Flash、Qwen3.5-27B）、Strong（MiMO-V2-Pro、Kimi-K2.5）。（对应论文 §5.1）",
+      "anchors": [
+        {
+          "anchor": "p.6, §5.1, para.1",
+          "page": 6,
+          "section": "§5.1",
+          "paragraph": 1,
+          "quote": "We construct a benchmark of 140 L1 comprehension questions across 20 classic papers spanning 14 disciplines"
+        },
+        {
+          "anchor": "p.6, §5.1, para.1",
+          "page": 6,
+          "section": "§5.1",
+          "paragraph": 1,
+          "quote": "categorized into four length groups: SHORT (<2K words, 3 papers),"
+        },
+        {
+          "anchor": "p.6, §5.1, para.2",
+          "page": 6,
+          "section": "§5.1",
+          "paragraph": 2,
+          "quote": "We use six LLM agents across three capacity tiers: Weak (Qwen3.5-0.8B, Qwen3.5-2B, local GPU),"
+        }
+      ]
+    },
+    "方法条件": {
+      "value": "KnowsRecord 是符合 JSON Schema（v0.9，30 个根字段、23 个实体定义）的 YAML sidecar 文件，与论文 PDF 共存；含五类主实体（artifacts、statements、evidence、relations、actions），statement 标注模态与二维置信度（claim_strength、extraction_fidelity），并携带 provenance、版本链与 freshness 元数据；knows-lint 做七项结构化校验。实验设三种条件：PDF-only（全文）、Knows-only（仅 sidecar）、Knows+Fallback（sidecar 不足时回退 PDF）；评分用关键词重叠（40% 短语匹配阈值），并以 LLM-as-judge（Claude Sonnet 4）对全部 1200 条答案交叉验证。（对应论文 §3、§5.1）",
+      "anchors": [
+        {
+          "anchor": "p.3, §3, para.1",
+          "page": 3,
+          "section": "§3",
+          "paragraph": 1,
+          "quote": "JSON Schema (v0.9, 30 root-level fields, 23 entity definitions)."
+        },
+        {
+          "anchor": "p.6, §5.1, para.3",
+          "page": 6,
+          "section": "§5.1",
+          "paragraph": 3,
+          "quote": "Conditions. Three conditions: PDF-only (full paper text),"
+        },
+        {
+          "anchor": "p.6, §5.1, para.3",
+          "page": 6,
+          "section": "§5.1",
+          "paragraph": 3,
+          "quote": "40% phrase-match threshold, cross-validated by an LLM-asjudge (Claude Sonnet 4) on the"
+        }
+      ]
+    },
+    "主要发现": {
+      "value": "弱模型（0.8B–2B 参数）以 sidecar 替代 PDF 阅读时，准确率从 19–25% 提升至 47–67%（+29 至 +42 个百分点），输入 token 减少 29–86%；LLM-as-judge 复评确认弱模型 sidecar 准确率（75–77%）接近强模型 PDF 准确率（78–83%）。论文长度是弱模型收益的最强预测因子：各长度组均提升（+8 至 +57 pp），长文收益最大；中等模型在 STANDARD 长度上 sidecar 反而比 PDF 低 19 pp（细粒度细节丢失），Knows+Fallback 可弥补该缺口——六个模型中五个在 Knows+Fallback 条件下取得各自最高准确率。（对应论文 §Abstract、§5.2、§5.3、Table IV）",
+      "anchors": [
+        {
+          "anchor": "p.1, §Abstract, para.1",
+          "page": 1,
+          "section": "§Abstract",
+          "paragraph": 1,
+          "quote": "(0.8B–2B parameters) improve from 19–25% to 47–67% accuracy (+29 to +42 percentage points) when"
+        },
+        {
+          "anchor": "p.6, §5.2, para.1",
+          "page": 6,
+          "section": "§5.2",
+          "paragraph": 1,
+          "quote": "Paper length is the strongest predictor of Knows advantage for"
+        },
+        {
+          "anchor": "p.6, §5.2, para.2",
+          "page": 6,
+          "section": "§5.2",
+          "paragraph": 2,
+          "quote": "STANDARD papers (−19 pp) where fine-grained details"
+        },
+        {
+          "anchor": "p.10, §5.3, para.2",
+          "page": 10,
+          "section": "§5.3",
+          "paragraph": 2,
+          "quote": "accuracy in the Knows+Fallback condition."
+        }
+      ]
+    },
+    "局限": {
+      "value": "作者声明的局限：(1) 所有 sidecar 与 benchmark 题目由同一 LLM（Claude Opus）生成，存在循环评估偏差；E1–E8 的 sidecar 使用统一约 7 条陈述的模板，E9 显示其对复杂论文低估最优粒度至多 57 pp；(2) 关键词评分对弱模型低估准确率至多 32 个百分点，故全文同时报告 LLM-judge 分数；(3) 20 篇论文均为知名经典，带补充材料、代码仓库的现代论文未测试；仅含英文论文；Llama、Gemini、GPT 等架构未测。(4) KnowsRecord 是作者断言而非认证：数值是否真与 PDF 一致等语义正确性不在 knows-lint 校验范围内，semantic corruption（虚报数值、伪造观察）可被 schema 通过的记录携带。（对应论文 §5.3、§3）",
+      "anchors": [
+        {
+          "anchor": "p.10, §5.3, para.4",
+          "page": 10,
+          "section": "§5.3",
+          "paragraph": 4,
+          "quote": "Limitations: All sidecars and benchmark questions were"
+        },
+        {
+          "anchor": "p.10, §5.3, para.4",
+          "page": 10,
+          "section": "§5.3",
+          "paragraph": 4,
+          "quote": "scores throughout. All 20 papers are well-known classics;"
+        },
+        {
+          "anchor": "p.3, §3, para.7",
+          "page": 3,
+          "section": "§3",
+          "paragraph": 7,
+          "quote": "is an author assertion, not a certification. We distinguish"
+        }
+      ]
+    }
+  },
+  "status": "成功",
+  "uncertainties": [
+    {
+      "field": "主要发现",
+      "issue": "论文报告 E1–E10 共十个实验，卡片仅摘取主要结果（E1 准确率与 token 效率、E5 校验边界、E9 粒度）；其余实验的逐表数值未逐项收录，需回到 §5.2 各表核对。"
+    },
+    {
+      "field": "全局",
+      "issue": "正文中 token 节省比例存在两处表述（§Abstract 为 29–86%，§5.3 对中强模型为 35–86%），口径分别为弱模型整体与中强模型，非数据冲突，已按各自上下文记录。"
+    }
+  ],
+  "verification": {
+    "tool": "scripts/verify_anchors.py",
+    "report_file": "example-knows.verify_report.json",
+    "all_ok": true,
+    "summary": {
+      "ok": 15,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

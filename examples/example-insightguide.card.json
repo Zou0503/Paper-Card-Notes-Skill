@@ -1,0 +1,226 @@
+{
+  "_example_note": "本文件为最小调用示例的示意输出（示例），用于说明接口与流程，非正式测试案例结果。",
+  "case_id": "example-insightguide",
+  "paper_title": "InsightGUIDE: An Opinionated AI Assistant for Guided Critical Reading of Scientific Literature",
+  "source_file": "InsightGUIDE  An Opinionated AI Assistant for.pdf",
+  "sections": [
+    {
+      "id": "§Abstract",
+      "title": "Abstract",
+      "page": 1
+    },
+    {
+      "id": "§1",
+      "title": "INTRODUCTION",
+      "page": 1
+    },
+    {
+      "id": "§2",
+      "title": "RELATED WORK",
+      "page": 1
+    },
+    {
+      "id": "§2.1",
+      "title": "AI for Scholarly Document Analysis",
+      "page": 1
+    },
+    {
+      "id": "§2.2",
+      "title": "Foundational Methodologies for Reading Research",
+      "page": 2
+    },
+    {
+      "id": "§3",
+      "title": "THE INSIGHTGUIDE SYSTEM",
+      "page": 2
+    },
+    {
+      "id": "§3.1",
+      "title": "System Architecture and Workflow",
+      "page": 2
+    },
+    {
+      "id": "§3.2",
+      "title": "Frontend Client",
+      "page": 3
+    },
+    {
+      "id": "§3.3",
+      "title": "Backend API Service",
+      "page": 3
+    },
+    {
+      "id": "§4",
+      "title": "THE METHODOLOGICAL CORE: ENGINEERING AN OPINIONATED AI",
+      "page": 3
+    },
+    {
+      "id": "§5",
+      "title": "A PRELIMINARY QUALITATIVE EVALUATION",
+      "page": 4
+    },
+    {
+      "id": "§5.1",
+      "title": "Comparative Analysis",
+      "page": 4
+    },
+    {
+      "id": "§5.2",
+      "title": "Findings",
+      "page": 4
+    },
+    {
+      "id": "§6",
+      "title": "DISCUSSION AND FUTURE WORK",
+      "page": 5
+    },
+    {
+      "id": "§6.1",
+      "title": "Limitations",
+      "page": 5
+    },
+    {
+      "id": "§6.2",
+      "title": "Future Directions",
+      "page": 5
+    },
+    {
+      "id": "§7",
+      "title": "CONCLUSION",
+      "page": 5
+    },
+    {
+      "id": "§References",
+      "title": "REFERENCES",
+      "page": 5
+    }
+  ],
+  "card": {
+    "研究问题": {
+      "value": "通用 LLM 的两种主流应用范式存在缺陷：通用摘要器产出冗长文本、鼓励被动消费，对话式 DocQA 接口把原文藏在会话层之后且易产生不忠实于原文的内容。论文提出 InsightGUIDE，定位为「阅读助手而非替代者」，将专家阅读方法论编码进结构化系统提示，主动生成论文关键要素的简明结构化「地图」，引导用户批判性阅读。（对应论文 §1、§Abstract）",
+      "anchors": [
+        {
+          "anchor": "p.1, §Abstract, para.1",
+          "page": 1,
+          "section": "§Abstract",
+          "paragraph": 1,
+          "quote": "provide verbose summaries that risk replacing, rather than assisting, the reading of the"
+        },
+        {
+          "anchor": "p.1, §1, para.2",
+          "page": 1,
+          "section": "§1",
+          "paragraph": 2,
+          "quote": "tool that functions as a reading assistant, not a replacement."
+        }
+      ]
+    },
+    "数据": {
+      "value": "未使用公开 benchmark。评估为单案例定性比较：选取高影响力论文「Attention Is All You Need」[16] 作为测试用例，分别以 InsightGUIDE（结构化系统提示）和基线方式（同一 DeepSeek-R1 模型 + 通用提示「Summarize the provided paper」）处理，对比两者输出。（对应论文 §5.1）",
+      "anchors": [
+        {
+          "anchor": "p.4, §5.1, para.2",
+          "page": 4,
+          "section": "§5.1",
+          "paragraph": 2,
+          "quote": "To answer this, we selected the highly influential paper “Attention Is All You Need” [16] as our test case. We processed"
+        }
+      ]
+    },
+    "方法条件": {
+      "value": "客户端-服务器架构：前端为 Next.js/React 单页应用，双栏界面将生成的洞察与原 PDF 并列呈现；后端为 Python FastAPI 服务，执行两段式 AI 流程——先调用 Mistral OCR API 做文本提取，再将提取的 Markdown 文本与结构化系统提示送入 OpenAI 兼容模型（当前使用 DeepSeek-R1，可替换为其他兼容模型）。系统提示包含三部分：分节分析与综合（逐节提取问题、方法、发现）、批判性评估与优先级信号（识别关键贡献、预审批判性问题、图标标注）、读者导航建议（按目标给出非线性阅读路径）。（对应论文 §3.2、§3.3、§4）",
+      "anchors": [
+        {
+          "anchor": "p.3, §3.3, para.1",
+          "page": 3,
+          "section": "§3.3",
+          "paragraph": 1,
+          "quote": "for full analysis, the service first sends it to the Mistral OCR"
+        },
+        {
+          "anchor": "p.3, §3.3, para.1",
+          "page": 3,
+          "section": "§3.3",
+          "paragraph": 1,
+          "quote": "the system currently uses DeepSeek-R1 [15], its modular"
+        },
+        {
+          "anchor": "p.3, §4, para.2",
+          "page": 3,
+          "section": "§4",
+          "paragraph": 2,
+          "quote": "this by instructing the LLM to analyze the Abstract, Introduction, Methods, and Results sections individually. For each,"
+        }
+      ]
+    },
+    "主要发现": {
+      "value": "与同一 DeepSeek-R1 模型的通用摘要基线相比，InsightGUIDE 的输出在七个维度上更优（Table I）：分节结构分解、关键贡献识别、方法局限标注、预审批判性问题、文内证据引用（如指向 Table 2）、可操作阅读路径、结构化输出格式；基线仅给出单段连续摘要，未提及任何局限、未引用文内图表。作者据此认为，方法论驱动的「有立场」系统提示是把通用摘要器转化为结构化分析工具的关键因素。（对应论文 §5.2、Table I）",
+      "anchors": [
+        {
+          "anchor": "p.4, §5.2, para.1",
+          "page": 4,
+          "section": "§5.2",
+          "paragraph": 1,
+          "quote": "Table I, indicate a clear qualitative difference between the two"
+        },
+        {
+          "anchor": "p.4, §5.1, tab.1",
+          "page": 4,
+          "section": "§5.1",
+          "paragraph": null,
+          "quote": "Provides a single, monolithic summary paragraph."
+        },
+        {
+          "anchor": "p.5, §5.2, para.2",
+          "page": 5,
+          "section": "§5.2",
+          "paragraph": 2,
+          "quote": "paths, it actively scaffolds the user’s critical engagement"
+        }
+      ]
+    },
+    "局限": {
+      "value": "作者声明的局限：(1) 输出质量依赖上游服务——OCR（Mistral OCR）与 LLM（DeepSeek-R1），文本提取或模型生成的错误会传播到最终输出，结构化提示只能缓解而不能消除幻觉风险；(2) 系统提示是按实证研究论文通用原则设计的一刀切方案，对综述、理论论文等其他文档类型可能非最优；(3) 评估为单案例初步定性比较，并非穷尽式用户研究。（对应论文 §6.1、§5）",
+      "anchors": [
+        {
+          "anchor": "p.5, §6.1, para.1",
+          "page": 5,
+          "section": "§6.1",
+          "paragraph": 1,
+          "quote": "inherently dependent on the quality of its upstream dependencies: the OCR"
+        },
+        {
+          "anchor": "p.5, §6.1, para.2",
+          "page": 5,
+          "section": "§6.1",
+          "paragraph": 2,
+          "quote": "document types, such as literature reviews, theoretical papers,"
+        },
+        {
+          "anchor": "p.4, §5, para.1",
+          "page": 4,
+          "section": "§5",
+          "paragraph": 1,
+          "quote": "was designed not as an exhaustive user study, but as a"
+        }
+      ]
+    }
+  },
+  "status": "成功",
+  "uncertainties": [
+    {
+      "field": "全局",
+      "issue": "p.2 Fig.1 与 p.3 Fig.2 为图形内容，pdftotext 仅提取到图题与零散标签，图中流程细节未纳入卡片；如需引用图内信息须查看原 PDF 页面。"
+    }
+  ],
+  "verification": {
+    "tool": "scripts/verify_anchors.py",
+    "report_file": "example-insightguide.verify_report.json",
+    "all_ok": true,
+    "summary": {
+      "ok": 12,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "case_id": "<案例标识；评测时取 /input/case.json 的 case_id>",
+  "paper_title": "<论文标题，取自原文>",
+  "source_file": "<输入 PDF 文件名>",
+  "sections": [
+    {"id": "§1", "title": "<章节标题，按论文原顺序>", "page": 1}
+  ],
+  "card": {
+    "研究问题": {
+      "value": "<字段内容，或 未报告>",
+      "anchors": [
+        {
+          "anchor": "p.1, §1, para.2",
+          "page": 1,
+          "section": "§1",
+          "paragraph": 2,
+          "quote": "<原文逐字片段，归一化后 10–80 字符>"
+        }
+      ]
+    },
+    "数据": {"value": "", "anchors": []},
+    "方法条件": {"value": "", "anchors": []},
+    "主要发现": {"value": "", "anchors": []},
+    "局限": {"value": "", "anchors": []}
+  },
+  "status": "成功 | 部分完成 | 无法判断",
+  "uncertainties": [
+    {"field": "<字段名或 全局>", "issue": "<未报告项、冲突或无法判断的原因>"}
+  ],
+  "verification": {
+    "tool": "scripts/verify_anchors.py",
+    "report_file": "<校验报告路径>",
+    "all_ok": true,
+    "summary": {"ok": 0, "failed": 0, "skipped": 0}
+  }
+}
